@@ -1,0 +1,10 @@
+import { chromium } from 'playwright'; import fs from 'fs'; import { createRequire } from 'module';
+const { A, M, B, NAMES, plate } = createRequire(import.meta.url)('./glyphs.cjs');
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 800, height: 600 } });
+const out = {};
+for (const [k, S] of [['A', A], ['M', M], ['B', B]]) out[k] = await p.evaluate(async svgs => { const r = []; for (const s of svgs) { const i = new Image(); i.src = 'data:image/svg+xml;base64,' + btoa(s); await i.decode(); const c = new OffscreenCanvas(100, 100), x = c.getContext('2d'); x.drawImage(i, 0, 0, 100, 100); r.push([...x.getImageData(0, 0, 100, 100).data].filter((_, j) => j % 4 === 0)) } return r }, NAMES.map(n => plate(S[n[0]], '#000').replaceAll('#12355b', '#000')));
+fs.writeFileSync('raster.json', JSON.stringify(out));
+const cell = (S, f) => NAMES.map(n => `<div style="width:92px;margin:3px;filter:blur(${f}px)">${plate(S[n[0]])}</div>`).join('');
+const row = (S, f) => `<div style="display:flex;flex-wrap:wrap;width:800px;margin-bottom:12px">${cell(S, f)}</div>`;
+await p.setContent(`<body style="margin:8px;background:#fff">${row(A, 0)}${row(A, 9.2)}${row(M, 0)}${row(M, 9.2)}${row(B, 0)}${row(B, 9.2)}`);
+await p.screenshot({ path: 'look.png', fullPage: true }); await b.close();

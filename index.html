@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Squint: hospital signs drawn from the blur backwards</title><meta name="description" content="Sixteen hospital signs designed to survive blurred sight, with a slider to test them.">
+<style>
+:root{--n:#12355b;--ink:#15202e;--mid:#55637a;--line:#d5dbe4;--bg:#f6f7f9;--y:#ffc42e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main,header .in{max-width:1120px;margin:0 auto;padding:0 28px}
+header{background:var(--n);color:#fff;padding:56px 0 48px}
+h1{font-size:clamp(64px,12vw,148px);line-height:.9;letter-spacing:-.055em;margin:0 0 22px;font-weight:800}
+header p{font-size:clamp(20px,2.4vw,27px);line-height:1.4;max-width:760px;margin:0}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.025em;margin:0 0 16px;font-weight:700;max-width:800px}
+p{max-width:680px;margin:0 0 16px}
+.ctl{position:sticky;top:0;z-index:2;background:var(--bg);padding:16px 0 14px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.ctl label{display:block;font-weight:700}.ctl output{font-weight:400;color:var(--mid);display:block;min-height:1.6em}
+input[type=range]{width:100%;height:34px;accent-color:var(--n);margin:4px 0 0}
+.set{margin:0 0 34px}.set h3{font-size:21px;margin:0 0 4px}.set h3+p{color:var(--mid);font-size:17px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}.g figure{margin:0;overflow:hidden;border-radius:9%;background:var(--n)}.g svg{display:block;width:100%}
+.g.names figure{background:none;overflow:visible;border-radius:0}.g.names figcaption{font-size:15px;margin-top:6px;line-height:1.25}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.trio{display:grid;grid-template-columns:repeat(3,150px) 1fr;gap:18px;align-items:center;margin:28px 0}.trio svg{display:block;width:100%}.trio p{margin:0 0 0 12px}
+.panel{background:var(--n);color:#fff;border-radius:10px;padding:22px 26px;overflow:hidden}.panel div{display:flex;align-items:center;gap:20px;font-size:38px;font-weight:700;letter-spacing:-.01em;padding:7px 0}.panel svg{width:74px;height:74px;flex:none}.panel .ar{width:46px;height:46px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.pair figcaption{font-size:16px;color:var(--mid);margin-top:8px}.pair figure{margin:0}
+.clip{border-radius:10px;overflow:hidden}
+table{border-collapse:collapse;font-size:17px;margin-top:10px}th,td{text-align:right;padding:7px 16px 7px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th:first-child,td:first-child{text-align:left}
+#ch{width:100%;min-width:620px;max-width:860px;display:block;margin:20px 0 0}#ch text{font:15px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:var(--mid)}#ch .l{font-weight:700;font-size:17px;fill:var(--ink)}
+#tip{min-height:1.6em;font-size:17px;color:var(--ink)}
+a{color:#0b57a4}.btn{display:inline-block;background:var(--y);color:#15202e;font-weight:700;padding:12px 20px;border-radius:7px;text-decoration:none}
+a:focus-visible,input:focus-visible{outline:3px solid #e08a00;outline-offset:3px}
+ul{max-width:680px;padding-left:20px;margin:0}li{margin-bottom:10px}
+@media(max-width:760px){.g{grid-template-columns:repeat(4,1fr);gap:10px}.pair{grid-template-columns:1fr}.trio{grid-template-columns:repeat(3,1fr)}.trio p{grid-column:1/-1;margin:0}.panel div{font-size:28px}.panel svg{width:58px;height:58px}section{padding:46px 0}}
+</style></head><body>
+<header><div class="in"><h1 id="ttl">Squint</h1><p>Sixteen hospital signs drawn from the blur backwards. Each one was judged first by what is left when you can hardly see it, and only then by how it looks up close.</p></div></header>
+<main>
+<section><div class="ctl"><label for="r">Blur the signs (drag left for sharp)</label><input id="r" type="range" min="0" max="30" value="20" step="1"><output id="o"></output></div>
+<div class="set"><h3>Outline</h3><p>The thin line style found on most phones and websites.</p><div class="g" id="gA"></div></div>
+<div class="set"><h3>Outline, as heavy as it will go</h3><p>The obvious fix. It helps, until the holes close.</p><div class="g" id="gM"></div></div>
+<div class="set"><h3>Squint</h3><p>Redrawn from large masses, each placed somewhere different on the plate.</p><div class="g names" id="gB"></div></div></section>
+<section><h2>Thick lines are not enough</h2><p>A small program stands in for the reader. It sees a blurred, slightly shifted, noisy sign and names the closest of the sixteen. This is how often it is right.</p>
+<div style="overflow-x:auto"><svg id="ch" viewBox="0 0 860 400" role="img" aria-label="Line chart: share of signs named correctly as blur grows, for three sets. Figures are in the table below."></svg></div><div id="tip" aria-live="polite"></div>
+<details><summary>Show the figures</summary><table id="tb"></table></details></section>
+<section><h2>The rule: spend the plate, not the line</h2><p>Blur eats edges and keeps weight. So every sign has to put its weight in its own place: stairs fill a corner, the chair is an L, the eye has a hole in the middle, the X-ray is three bars. The outside shape of the picture does the work a label would do.</p>
+<p>The plates are filled almost to the edge for the same reason. The sign stays the same size on the wall, and the picture on it is about half as tall again.</p></section>
+<section><h2>Where the score was wrong</h2><p>The first tooth scored better. It was a plain block with a gap, and nobody would have called it a tooth: it looked like a doorway. Telling signs apart and knowing what they mean are different things, and the program only measures the first.</p>
+<div class="trio"><div id="t1"></div><div id="t2"></div><div id="t3"></div><p>First tooth, final tooth, and the heart it now sits closer to. At the strongest blur the whole set dropped from 97.5% to 95.5% right after this and three other redraws. The tooth stayed.</p></div></section>
+<section><h2>On the wall</h2><div class="pair"><figure><div class="panel" id="p1"></div><figcaption>Up close</figcaption></figure><figure><div class="clip"><div class="panel" id="p2" aria-hidden="true"></div></div><figcaption>The same board when the smallest thing you can see is a fifth of a sign. The words smear into bars. The pictures still differ.</figcaption></figure></div></section>
+<section><h2>How it was made, and what it is not</h2><ul><li>Squint was designed with Claude Code, an AI coding agent. It drew all three sets as vector code, wrote the program that reads them, looked at the results, and redrew the signs that failed.</li><li>No image generator was used. Every sign is a few lines of SVG that can be read and changed.</li><li>The reader is a program, not a person. The set has not been tested with people who have low vision, and it should be before anyone hangs it in a hospital.</li><li>The distances under the slider are a rough guide: 6/60 sight, a 15 cm plate, good light.</li></ul>
+<p style="margin-top:28px"><a class="btn" href="squint-signs.zip" download>Download the 16 signs (SVG)</a></p><p>Free to use and change under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. <a href="https://github.com/hwiery/squint">Source and measuring script</a>. Hoyoung Yang, 2026.</p></section>
+</main>
+<script src="glyphs.js"></script><script src="result.js"></script><script>
+const $=i=>document.getElementById(i),S={A,M,B};
+for(const k in S)$('g'+k).innerHTML=NAMES.map(([id,n])=>`<figure><div class="z" style="overflow:hidden;border-radius:9%;background:var(--n)"><div class="b">${plate(S[k][id])}</div></div>${k==='B'?`<figcaption>${n}</figcaption>`:`<figcaption class="sr">${n}</figcaption>`}</figure>`).join('');
+function blur(){const v=+$('r').value;document.querySelectorAll('.b').forEach(e=>e.style.filter=v?`blur(${(v/200*e.offsetWidth).toFixed(2)}px)`:'none');
+ $('o').textContent=v?`Smallest visible detail: ${v}% of the sign. With 6/60 sight, that is a 15 cm sign from about ${Math.max(1,Math.round(v*.516))} m.`:'No blur. This is what a sharp eye sees up close.'}
+$('r').oninput=blur;addEventListener('resize',blur);blur();
+const old='<path fill="#fff" d="M12 10h76v82H66V52H34v40H12z"/>';$('t1').innerHTML=plate(old);$('t2').innerHTML=plate(B.tooth);$('t3').innerHTML=plate(B.heart);
+const ar=d=>`<svg class="ar" viewBox="0 0 40 40"><path d="${d<0?'M28 5L12 20l16 15':'M12 5l16 15-16 15'}" fill="none" stroke="#ffc42e" stroke-width="8"/></svg>`;
+const rows=[['xray','X-ray',-1],['blood','Blood tests',-1],['baby','Maternity',1],['wait','Waiting',1]].map(([i,n,d])=>`<div>${ar(d)}${plate(B[i],'#0c2744')}${n}</div>`).join('');$('p1').innerHTML=$('p2').innerHTML=rows;$('p2').style.filter='blur(7.4px)';
+// chart
+const D=[.05,.1,.15,.2,.25,.3],X=d=>60+(d-.05)/.25*560,Y=v=>340-v*300,K=[['B','Squint','#12355b',4],['M','Heavy outline','#7a5a00',3],['A','Outline','#8a94a3',3]];
+let h='';for(const v of[0,.25,.5,.75,1])h+=`<path d="M60 ${Y(v)}H620" stroke="#d5dbe4"/><text x="50" y="${Y(v)+5}" text-anchor="end">${v*100}%</text>`;
+for(const d of D)h+=`<text x="${X(d)}" y="365" text-anchor="middle">${Math.round(d*100)}%</text>`;h+='<text x="340" y="392" text-anchor="middle">Smallest visible detail, as a share of the sign</text>';
+for(const[k,n,c,w]of K){const P=D.map(d=>[X(d),Y(ACC[k][d])]);h+=`<path d="M${P.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="${w}"/>`+P.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${c}" stroke="#f6f7f9" stroke-width="2"/>`).join('')+`<text class="l" x="636" y="${P[5][1]+6}">${n} ${(ACC[k][.3]*100).toFixed(1)}%</text>`}
+h+='<path id="cur" d="" stroke="#15202e" stroke-dasharray="3 4"/>';$('ch').innerHTML=h;
+$('ch').onpointermove=e=>{const b=$('ch').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*860,d=D.reduce((a,c)=>Math.abs(X(c)-x)<Math.abs(X(a)-x)?c:a);$('cur').setAttribute('d',`M${X(d)} 40V340`);$('tip').textContent=`Detail ${Math.round(d*100)}%: `+K.map(([k,n])=>`${n} ${(ACC[k][d]*100).toFixed(1)}%`).join(', ')};
+$('tb').innerHTML='<tr><th>Smallest detail</th>'+K.map(k=>`<th>${k[1]}</th>`).join('')+'</tr>'+D.map(d=>`<tr><td>${Math.round(d*100)}% of the sign</td>${K.map(k=>`<td>${(ACC[k[0]][d]*100).toFixed(1)}%</td>`).join('')}</tr>`).join('');
+</script></body></html>
